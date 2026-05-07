@@ -1,20 +1,29 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Sinf Chat - Online Maktab Hamjamiyati
 
-# Run and deploy your AI Studio app
+Sinf Chat — bu o'quvchilar va o'qituvchilar uchun maxsus ishlab chiqilgan zamonaviy, tezkor va xavfsiz muloqot platformasi. Ushbu ilova sinfdoshlar o'rtasida o'zaro tajriba almashish, darslarni muhokama qilish va doimiy aloqada bo'lish imkonini beradi.
 
-This contains everything you need to run your app locally.
+## 🚀 Asosiy Imkoniyatlar
 
-View your app in AI Studio: https://ai.studio/apps/928a98cc-c811-4707-a027-ce13d3a7f7bd
+- **Real-vaqtda Muloqot:** Xabarlar soniyalar ichida yetkaziladi va real vaqt rejimida yangilanadi.
+- **Onlayn Holat:** Foydalanuvchilarning qachon onlayn bo'lganini yoki oxirgi marta qachon kirganini ko'rish imkoniyati (masalan: "5 min avval", "Kecha").
+- **Guruh Sozlamalari:** Guruh nomini va rasmini o'zgartirish imkoniyati.
+- **Admin Boshqaruvi:** Maxsus admin huquqlariga ega foydalanuvchilar chatni tozalashi va guruh sozlamalarini tahrirlashi mumkin.
+- **Xavfsiz Kirish:** Google Auth yordamida tezkor va xavfsiz avtorizatsiya.
+- **Zamonaviy Dizayn:** To'q rangli mavzudagi (Dark Mode) chiroyli va qulay interfeys.
 
-## Run Locally
+## 🛠 Texnologiyalar
 
-**Prerequisites:**  Node.js
+- **Frontend:** React, Vite, Tailwind CSS.
+- **Backend/Database:** Firebase (Firestore, Auth).
+- **Animatsiyalar:** Framer Motion.
+- **Ikonkalar:** Lucide React.
 
+## 📋 Foydalanish bo'yicha ko'rsatmalari
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+1. **Kirish:** Google hisobingiz orqali tizimga kiring.
+2. **Profil:** Ismingiz va profilingizni sozlang.
+3. **Muloqot:** Xabarlar yozing va sinfdoshlaringiz bilan bog'laning.
+4. **Admin:** Agar siz admin bo'lsangiz, guruh sozlamalari orqali chatni boshqarishingiz mumkin.
+
+---
+*Ushbu loyiha o'quvchilarning o'zaro hamkorligini rivojlantirish maqsadida yaratilgan.*
