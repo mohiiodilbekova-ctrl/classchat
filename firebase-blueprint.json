@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "isAdmin": { "type": "boolean" },
+        "status": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Group": {
+      "title": "Group Settings",
+      "description": "Information about the class group",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "avatar": { "type": "string" },
+        "updatedBy": { "type": "string" }
+      }
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Chat message",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "image", "voice", "gif"] },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderPhoto": { "type": "string" },
+        "createdAt": { "type": "object" },
+        "isAdminMessage": { "type": "boolean" },
+        "deletedBy": { "type": "string" },
+        "deletedAt": { "type": "string" }
+      },
+      "required": ["senderId", "text"]
+    }
+  },
+  "firestore": {
+    "/settings/group": {
+      "schema": "Group",
+      "description": "Guruh sozlamalari (nomi va rasm)"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profil ma'lumotlari"
+    },
+    "/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Sinf suhbatidagi xabarlar"
+    }
+  }
+}

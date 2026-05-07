@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function hasProfile() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+    
+    // Admin check - Maxsus email yoki isAdmin flagiga ko'ra
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'mahidaodilbekova@gmail.com' ||
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true
+      );
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn() && hasProfile();
+      allow create, update: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+    
+    match /messages/{messageId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && hasProfile();
+      
+      // Foydalanuvchi o'z xabarini tahrirlashi (ochirilgan deb belgilashi) mumkin
+      allow update: if (isAdmin() || (isSignedIn() && resource.data.senderId == request.auth.uid)) && hasProfile();
+      
+      // Butunlay o'chirish faqat admin uchun
+      allow delete: if isAdmin();
+    }
+
+    match /settings/group {
+      allow read: if isSignedIn() && hasProfile();
+      allow write: if isAdmin();
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
